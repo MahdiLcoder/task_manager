@@ -1,45 +1,88 @@
-# Task Manager (A Flutter Project Management App) <img src="https://github.com/nikkieke/task_manager/assets/95222620/cf38cd07-c9bf-4534-848f-4da2b4da3f39" width="5%" height="5%"/> 
-TaskManager, is a Flutter application that allows users to effortlessly manage their tasks and projects.
+# Task Manager
 
-## Main Features 💪
-- Authentication
-    - Email/Password
-    - Google Auth
-    - Apple Auth
-- Project Management
-    - Project Creation
-    - Task Creation and Assignment
-    - Completion Status
-    - Team Member Invitation
-- Daily Tasks Schedule
-- Private & Group Chat with Teammates
-- App Notifications
-- App Reminders
+A Flutter app for organizing projects and tasks, coordinating with teammates, and keeping up with a daily schedule.
 
-## Prerequisites 🔧
+## Features
 
-- Any Operating System (ie. MacOS X, Linux, Windows)
-- Any IDE with Flutter SDK installed (ie. IntelliJ, Android Studio, VSCode etc)
-- Knowledge of Dart and Flutter
+- Sign in with email and password, Google, or Apple
+- Create projects and tasks, assign work, and track completion
+- View a daily task schedule
+- Invite teammates and chat privately or in groups
+- Receive notifications and reminders
 
-## Progress Updates
-<table>
-	<tbody width="100%">
-	<tr>
-			<th>UI Implementation</th>
-		</tr>
-		<tr>
-			<td>
-			<img src="https://github.com/nikkieke/task_manager/assets/95222620/34b8e1e5-a6f8-4f27-8780-524e1ea08dd4" alt="UI impl"></img>
-			</td>
-		</tr>
-		</tr>
-	</tbody>
-</table>
+## Tech stack
+
+- Flutter and Dart
+- Firebase Authentication, Cloud Firestore, and Firebase Analytics
+- Riverpod for state management
+- Hive and shared preferences for local storage
+- Dio for HTTP requests
+
+## Requirements
+
+- Flutter with a Dart SDK that satisfies `>=3.1.3 <4.0.0` (see `pubspec.yaml`)
+- Android Studio or Xcode for the corresponding native platform toolchain
+- CocoaPods for iOS dependencies
+
+## Getting started
+
+1. Clone the repository and install the Dart/Flutter dependencies:
+
+   ```sh
+   flutter pub get
+   ```
+
+2. Configure Firebase for the development flavor. Register the Android and iOS apps in your Firebase project, then add their client configuration files:
+
+   - Android: `android/app/src/dev/google-services.json`
+   - iOS: `ios/Runner/config/dev/GoogleService-Info.plist`
+
+   The repository currently includes flavor-specific Firebase configuration. Replace it with configuration for a Firebase project you control before using the app. Restrict API keys to the required app identifiers and APIs. Never put service-account credentials or server-side access tokens in the app.
+
+3. For iOS, install CocoaPods dependencies:
+
+   ```sh
+   cd ios
+   pod install
+   cd ..
+   ```
+
+4. Run the development flavor on a connected device or simulator:
+
+   ```sh
+   make run flavor=dev
+   ```
+
+   This runs `lib/main_dev.dart` with the `dev` flavor. The production entry point, `lib/main_prod.dart`, is currently empty, so the production flavor is not ready to run.
+
+## Code generation
+
+The project uses Freezed and `json_serializable` for generated model code. Regenerate it after changing annotated models:
+
+```sh
+make gen
+```
+
+## Tests
+
+Run the Flutter test suite with:
+
+```sh
+flutter test
+```
+
+## Project structure
+
+```text
+lib/
+  app/       App setup, configuration, services, and shared utilities
+  features/  Authentication, projects/tasks, calendar, chat, and notifications
+```
 
 ## License
 
-TaskManager is released under the [MIT License](https://opensource.org/licenses/MIT).
+Released under the [MIT License](LICENSE).
 
 ## Author
-Nikki Eke <a href="https://twitter.com/nikki_eke" target="blank"><img align="center" src="https://user-images.githubusercontent.com/95222620/235796088-68b58c83-8a81-487c-88f2-f6d10e561190.svg" alt="" height="30" width="40" /></a>
+
+[Mahdi Labidi](https://github.com/MahdiLcoder)
